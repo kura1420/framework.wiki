@@ -129,3 +129,79 @@ module.exports = {
 
 }
 ```
+
+Membuat master detail lebih dari satu detail
+```javascript
+'use strict'
+
+const dbtype = global.dbtype;
+const comp = global.comp;
+
+module.exports = {
+	title: "Title Page",
+
+	persistent: {
+		table_header: {
+			// sample seperti sebelumnya
+		},
+
+		table_detail_satu: {
+			primarykeys: ['id'],
+
+			// field-field yang akan di generate pada table
+			data: {
+				id: { },
+				nama: { },
+				alamat: { },
+				header_id: { },
+			},
+
+			// field yang sifatnya unique pada table
+			uniques: {
+				
+			},
+
+			// define pencarian pada field yang di ingin kan
+			defaultsearch: [ ],
+		},
+
+		table_detail_dua: {
+			primarykeys: ['id'],
+
+			// field-field yang akan di generate pada table
+			data: {
+				id: { },
+				nama: { },
+				alamat: { },
+				header_id: { },
+			},
+
+			// field yang sifatnya unique pada table
+			uniques: {
+				
+			},
+
+			// define pencarian pada field yang di ingin kan
+			defaultsearch: [ ],
+		}
+	},
+
+	schema: {
+		header: 'Title Page',
+		detils: {
+			table_detail_satu: {
+				title: 'Detail Page', table: 'table_detail', form: true, headerview: 'header_id',
+				editorHandler: true,
+				listHandler: true
+			},
+
+			table_detail_dua: {
+				title: 'Detail Page', table: 'table_detail', form: true, headerview: 'header_id',
+				editorHandler: true,
+				listHandler: true
+			},
+		}
+	}
+
+}
+```
