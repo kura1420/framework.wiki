@@ -1,1 +1,23 @@
-Penatibus adipiscing commodo elementum convallis nam iaculis inceptos aptent vivamus diam molestie. Maximus tortor duis habitant facilisis faucibus arcu nullam efficitur viverra. Laoreet suscipit rutrum malesuada nibh dictum dignissim.
+Basic membuat file _genconfig:
+```javascript
+'use strict'
+
+const dbtype = global.dbtype;
+const comp = global.comp;
+
+module.exports = {
+	title: "Title Page",
+
+	persistent: {
+
+	},
+
+	schema: {
+		header: 'Title Page',
+		detils: {
+		}
+	}
+
+
+}
+```
